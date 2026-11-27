@@ -1,0 +1,72 @@
+:root{--bg:#0b0f17;--panel:#121826;--panel2:#182033;--line:#243049;--txt:#e6ebf5;--mut:#8f9bb3;--acc:#ff7a3d;--acc2:#ffb03d;--ok:#3ccf91;--warn:#f5c04a;--bad:#ff5d6c;--info:#5ab0ff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif}
+a{color:var(--info)}
+header{padding:18px 20px 10px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141b2b,#0b0f17)}
+h1{margin:0;font-size:20px;letter-spacing:.2px}
+h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:16px;margin:0 0 10px}
+.ro{display:inline-flex;gap:6px;align-items:center;margin-top:6px;padding:4px 10px;border-radius:999px;background:#0f2a1f;color:var(--ok);border:1px solid #1d5a40;font-size:12.5px;font-weight:600}
+main{max-width:1280px;margin:0 auto;padding:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input,select,button{font:inherit;color:var(--txt);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+input[type=text]{flex:1 1 360px;min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+button{cursor:pointer;font-weight:600}
+button.primary{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#1a0d00;border:0}
+button:disabled{opacity:.5;cursor:default}
+.small{font-size:12px;color:var(--mut)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.card .k{color:var(--mut);font-size:12px}
+.card .v{font-size:18px;font-weight:700;margin-top:2px;word-break:break-word}
+.card .s{color:var(--mut);font-size:11.5px;margin-top:2px}
+.prog{height:6px;background:var(--panel2);border-radius:6px;overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .2s}
+.banner{border-radius:10px;padding:10px 12px;margin-bottom:14px;border:1px solid}
+.banner.err{background:#2a1117;border-color:#6b2431;color:#ffc2c8}
+.banner.warn{background:#2a2411;border-color:#6b5a24;color:#ffe7a8}
+.banner.ok{background:#0f2a1f;border-color:#1d5a40;color:#b9f5d8}
+.tablewrap{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:right}
+th{position:sticky;top:0;background:#151d2e;color:var(--mut);font-weight:600;cursor:pointer;user-select:none;z-index:1}
+th.l,td.l{text-align:left}
+tr:hover td{background:#141c2c}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:600;border:1px solid transparent}
+.p-ok{color:var(--ok);background:#0f2a1f;border-color:#1d5a40}
+.p-warn{color:var(--warn);background:#2a2411;border-color:#6b5a24}
+.p-bad{color:var(--bad);background:#2a1117;border-color:#6b2431}
+.p-info{color:var(--info);background:#0f1f33;border-color:#21456b}
+.p-mut{color:var(--mut);background:#151b28;border-color:var(--line)}
+.actions{display:grid;gap:10px}
+.act{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;padding:10px 12px}
+.act.urgent{border-left-color:var(--bad)}
+.act ol{margin:6px 0 0 18px;padding:0}
+.act li{margin:3px 0}
+.chart svg{width:100%;height:auto;display:block}
+.tabs button{padding:5px 10px;font-size:12.5px}
+.tabs button.on{border-color:var(--acc);color:var(--acc2)}
+.addr{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 14px}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:16px}
+details summary{cursor:pointer;color:var(--mut)}
+@media (max-width:640px){main{padding:10px}h1{font-size:17px}.card .v{font-size:16px}th,td{padding:6px 7px}}
+h1 .logo{width:22px;height:22px;vertical-align:-4px;margin-right:6px;color:var(--acc)}
+details.danger{margin-top:12px;border:1px solid #e04848;border-radius:10px;padding:8px 12px;background:rgba(224,72,72,.06)}
+details.danger>summary{cursor:pointer;color:#e04848;font-weight:700}
+.dangerWarn{margin-top:8px;padding:10px 12px;border-radius:8px;background:#fdecec;color:#8f1414;border:1px solid #e04848;font-weight:600;line-height:1.45}
+button.dangerBtn{background:#c62828!important;color:#fff!important;border-color:#c62828!important}
+button.dangerBtn:disabled{background:#6b6b6b!important;border-color:#6b6b6b!important;color:#ddd!important;opacity:.6;cursor:not-allowed}
+/* Total HEX and rungs disagree: the "Split total evenly" button glows orange->magenta until it is pressed or the sums match */
+#ladderP button.needsplit,button[data-preset="split"].needsplit{background:linear-gradient(90deg,#ff7a1a,#ff2d87 60%,#e83cf0)!important;border-color:#ff2d87!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.45);outline:2px solid rgba(255,255,255,.85);outline-offset:2px;box-shadow:0 0 0 4px rgba(255,122,26,.45),0 0 22px 4px rgba(255,45,135,.55);animation:splitGlow 1.5s ease-in-out infinite}
+@keyframes splitGlow{50%{box-shadow:0 0 0 7px rgba(255,45,135,.4),0 0 34px 10px rgba(232,60,240,.65)}}
+@media (prefers-reduced-motion:reduce){button.needsplit{animation:none!important}} /* static glow stays */
+
+/* v9: the little ⓘ help next to the COM referral checkbox */
+.refW{position:relative;display:inline-flex;align-items:center;gap:7px}
+.refW[hidden]{display:none!important}
+.tip{cursor:help;display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;border:1px solid #ff7a1a;color:#ffb35c;background:rgba(255,122,26,.08);font:700 12px/1 system-ui,sans-serif;user-select:none;flex:none}
+.tip:hover,.tip:focus-visible{background:#ff7a1a;color:#1a1218;outline:2px solid #ffb35c;outline-offset:2px}
+.tip::after{content:attr(data-tip);display:none;position:absolute;z-index:40;left:0;top:calc(100% + 8px);width:min(330px,86vw);padding:10px 12px;border-radius:12px;background:#17121d;border:1px solid #ff7a1a;color:#f2ecf7;font:500 12.5px/1.45 system-ui,sans-serif;text-align:left;box-shadow:0 14px 36px rgba(0,0,0,.6)}
+.tip:hover::after,.tip:focus::after{display:block}

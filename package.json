@@ -1,0 +1,16 @@
+{
+  "name": "ladrhex",
+  "private": true,
+  "description": "Free, non-custodial HEX staking ladder for PulseChain and Ethereum",
+  "license": "MIT",
+  "scripts": {
+    "build": "python3 build.py",
+    "test": "python3 build.py && npm run test:golden && npm run test:unit",
+    "test:golden": "node tests/test-pls-bytes-dom-v24.js && node tests/test-pls-bytes.js && node tests/test-pls-bytes-v29.js",
+    "test:unit": "node tests/test-features-unit.js && node tests/test-gapfill-unit.js && node tests/test-v29-unit.js && node tests/test-v30-unit.js && node tests/test-v31-yield.js && node tests/test-portfolio-v24.js && node tests/test-rpc-probe.js && node tests/test-network.js && node tests/test-v32-hub.js"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1",
+    "playwright-core": "^1.65.1"
+  }
+}

@@ -1,0 +1,58 @@
+{
+ "enc": [
+  [
+   "0xfa4efa4e00000000000000000000000000000001,0,1",
+   "{\"to\":\"0x5A9780Bfe63f3ec57f01b087cD65BD656C9034A8\",\"data\":\"0x39d6e567000000000000000000000000fa4efa4e0000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001\",\"name\":\"mintGoodAccountingBonus\"}"
+  ],
+  [
+   "0xfa4efa4e00000000000000000000000000000001,17,1234567",
+   "{\"to\":\"0x5A9780Bfe63f3ec57f01b087cD65BD656C9034A8\",\"data\":\"0x39d6e567000000000000000000000000fa4efa4e000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000011000000000000000000000000000000000000000000000000000000000012d687\",\"name\":\"mintGoodAccountingBonus\"}"
+  ],
+  [
+   "0xfa4efa4e00000000000000000000000000000001,1099511627775,1099511627775",
+   "{\"to\":\"0x5A9780Bfe63f3ec57f01b087cD65BD656C9034A8\",\"data\":\"0x39d6e567000000000000000000000000fa4efa4e00000000000000000000000000000001000000000000000000000000000000000000000000000000000000ffffffffff000000000000000000000000000000000000000000000000000000ffffffffff\",\"name\":\"mintGoodAccountingBonus\"}"
+  ]
+ ],
+ "guard": [
+  [
+   "no address loaded",
+   "Blocked: the good-accounting bonus is only allowed on your own loaded stake"
+  ],
+  [
+   "own 0xfa4efa4e00000000000000000000000000000001,0,1",
+   "ok"
+  ],
+  [
+   "own 0xfa4efa4e00000000000000000000000000000001,17,1234567",
+   "ok"
+  ],
+  [
+   "own 0xfa4efa4e00000000000000000000000000000001,1099511627775,1099511627775",
+   "ok"
+  ],
+  [
+   "other owner",
+   "Blocked: the good-accounting bonus is only allowed on your own loaded stake"
+  ],
+  [
+   "value>0",
+   "Blocked: contract calls never send PLS"
+  ],
+  [
+   "wrong contract",
+   "Blocked: transaction target/function not on the allow-list"
+  ],
+  [
+   "short data",
+   "Blocked: unexpected calldata length"
+  ],
+  [
+   "extra data",
+   "Blocked: unexpected calldata length"
+  ],
+  [
+   "to COM ok",
+   "true"
+  ]
+ ]
+}

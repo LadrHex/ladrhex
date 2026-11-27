@@ -1,0 +1,235 @@
+<body class="cl" data-urgent="0">
+{{PREVIEW}}
+<div id="clNeb" aria-hidden="true"></div>
+<canvas id="clSpace" aria-hidden="true"></canvas>
+<canvas id="clBg" aria-hidden="true"></canvas>
+<header class="clTop">
+  <div class="clBar">
+    <a class="clBrand" href="#top" aria-label="LadrHex home">{{LOGO}}<span class="clWord"><b>LADR</b><i>HEX</i></span><small data-eth="Ethereum HEX ladders">PulseChain HEX ladders</small></a>
+    <nav class="clNav" aria-label="Sections">
+      <a href="#clConnect">Find</a><a href="#activeP" class="needLoad">Portfolio <em id="clNavReady" hidden></em></a><a href="#ladderP" class="needLoad">Build</a><a href="#lfCalP" class="needLoad">Calendar</a><a href="#comP" class="needLoad">COM</a><a href="#lfHealthP" class="needLoad">Health</a><a href="#icsaP" class="needLoad">Icosa</a><a href="#extP" class="needLoad">Other</a><a href="#hubRoutes">Get HEX</a><a href="#clSafety">Safety</a><a id="clNavAct" hidden href="#activeP"></a>
+    </nav>
+    <div class="clTools">
+      <button type="button" id="clRpcBtn" class="clRpcBtn" title="Network &amp; RPC: speed and health"><i class="dot"></i><span id="clRpcLbl">RPC</span></button>
+      <button type="button" id="clMotion" class="clIcon" title="Pause / play background animation" aria-pressed="false">✦</button>
+      <div class="clNet" id="clNetSw" role="group" aria-label="Network"><button type="button" data-n="pls" aria-pressed="true">PulseChain</button><button type="button" data-n="eth" aria-pressed="false">Ethereum</button></div>
+    </div>
+  </div>
+</header>
+<main id="top">
+  <section class="panel clHero" id="clConnect" style="--glow:255,122,26">
+    <div class="clHead"><h2 class="clH hubH1" aria-level="1">Find your HEX stakes</h2><span class="clSeg" aria-hidden="true"><b data-eth="Ethereum">PulseChain</b><span data-eth="1">369</span></span></div>
+    <p class="clLead hubLead">Paste any address. No wallet needed. Nothing to sign.</p>
+
+    <div class="well hubFind">
+      <label class="wl" for="addr">Address</label>
+      <div class="row clAddrRow">
+        <input type="text" id="addr" placeholder="0x… PulseChain address" data-eth-ph="0x… Ethereum address" spellcheck="false" autocomplete="off">
+        <button id="mm" title="Only reads your address (eth_requestAccounts). Never signs.">Use MetaMask address</button>
+      </div>
+    </div>
+    <button class="primary clCta" id="load">Find stakes</button>
+    <div class="prog"><i id="bar"></i></div>
+    <div class="small clStatus" id="status">Enter an address.</div>
+    <button type="button" class="hubRpc" id="hubRpc" data-h="wait" title="Chain status: every RPC is asked for the HEX day. Click for details."><i class="dot" aria-hidden="true"></i><span id="hubRpcT">Checking chain…</span></button>
+    <div class="hubNext" id="hubNext" role="status" aria-live="polite" hidden></div>
+    <div class="clModeRow">
+      <div class="ro clRoHide" id="roLine">🔒 Read-only: this page never asks you to sign anything.</div>
+      <label class="clSwitch"><input type="checkbox" id="txMode" role="switch" autocomplete="off"><span>Transaction mode</span></label><details class="lfTip clTxTip"><summary aria-label="About transaction mode" title="About transaction mode">?</summary><span class="lfTipB">Off (default): read-only, this page never asks you to sign anything. On: nothing is sent unless you click, read the preview, and confirm in MetaMask. The only approval it can ever ask for is an exact-amount HDRN approval to Icosa, and only if you choose to stake HDRN.</span></details>
+      <span class="refW txonly clRefHero"><label class="small  clRef"><input type="checkbox" id="selfRef" checked> Send the 1% COM referral bonus to the LadrHex creators (costs you nothing)</label><span class="tip" tabindex="0" role="note" data-tip="Communis pays an extra 1% referral bonus on each COM mint. It's created on top by the COM contract, so your own COM, HEX and HDRN are unchanged and it costs you nothing. Ticked, it goes to the LadrHex creators and helps keep this free; unticked, it goes to the COM creator." aria-label="Communis pays an extra 1% referral bonus on each COM mint. It's created on top by the COM contract, so your own COM, HEX and HDRN are unchanged and it costs you nothing. Ticked, it goes to the LadrHex creators and helps keep this free; unticked, it goes to the COM creator.">ⓘ</span></span>
+    </div>
+    <details class="clMore" id="clNet"><summary>Network settings <span class="small" id="rpcStat"></span></summary>
+      <div class="row clNetRow">
+        <label class="small" for="rpcSel">RPC</label>
+        <select id="rpcSel"></select>
+        <input type="text" id="rpcCustom" placeholder="custom https:// RPC (optional)">
+        <button type="button" id="clRpcTest">⚡ Test speeds</button>
+      </div>
+    </details>
+  </section>
+  <section class="panel clDemo" id="clDemo" style="--glow:232,60,240">
+    <div class="clHead"><h2 class="clH">How a ladder looks</h2><span class="tag ex">Example · not your data</span></div>
+    <p class="clLead">Five stakes, years apart.</p>
+    <div class="clTL" id="clDemoTL"></div>
+  </section>
+
+  <nav class="hubGo" id="hubGo" aria-label="Easy routes">
+        <button type="button" class="hubTile" data-go="build"><i aria-hidden="true">🪜</i><b>Build a ladder</b><span>one stake per year</span></button>
+    <button type="button" class="hubTile" data-go="gap"><i aria-hidden="true">🧩</i><b>Fill The Gap</b><span>empty months</span></button>
+    <button type="button" class="hubTile" data-go="routes"><i aria-hidden="true">🛣️</i><b>Get HEX</b><span>routes to stake</span></button>
+    <button type="button" class="hubTile" data-go="safety"><i aria-hidden="true">🛡️</i><b>Safety check</b><span>official addresses</span></button>
+  </nav>
+  <section class="hubTrust" id="hubTrust" aria-label="HEX does not depend on one person">
+    <b class="hubTrustH">HEX doesn't depend on one person or one website.</b>
+    <ul><li><i aria-hidden="true">⬡</i>Stakes live in the HEX contract</li><li><i aria-hidden="true">🔒</i>LadrHex never holds funds</li><li><i aria-hidden="true">🗝️</i>No admin keys</li></ul>
+    <details class="lfTip"><summary aria-label="More info" title="More info">?</summary><span class="lfTipB">Your stakes are recorded in the HEX contract on the chain itself, not on this site. If LadrHex went offline, they would still be there and any HEX staking interface or block explorer could show and end them. LadrHex has no contract of its own and cannot move, freeze or change your HEX.</span></details>
+  </section>
+  <div id="banners"></div>
+  <section class="panel clQueue" id="queueP" hidden style="--glow:255,122,26"><div id="queue"></div></section>
+  <section class="panel pfPortfolio" id="activeP" hidden style="--glow:255,45,135">
+    <div class="clHead"><h2 class="clH">Portfolio</h2><label class="small">Sort <select id="portfolioSort"><option value="maturity">Next maturity</option><option value="principal">Principal</option></select></label></div>
+    <div class="pfTop">
+    <nav class="lfQuick" id="lfQuick" aria-label="Quick actions"><a class="lfQ lfQGo" id="lfQEndA" href="#chartP" data-q="ready" hidden>End &amp; mint <em id="lfQReady"></em></a><a class="lfQ" href="#ladderP" data-q="build">Build a ladder</a><a class="lfQ" href="#lfGapP" data-q="gap">Fill The Gap</a><a class="lfQ" href="#tsP" data-q="ts">T-share price</a><span hidden><em id="lfQEnd"></em><em id="lfQMiss"></em><em id="lfQCom"></em></span></nav>
+    <div class="clTxTop" id="clTxTopW"><label class="clSwitch"><input type="checkbox" id="clTxTop" role="switch" autocomplete="off"><span>Transaction mode</span></label></div>
+    </div>
+    <p class="small txonly clRefNote" id="refNote"></p>
+    <div class="clHold" id="clHold" role="group" aria-label="Your HEX" hidden><div class="clHoldI"><span class="k">Liquid HEX</span><b id="clHoldLiq">—</b></div><div class="clHoldI"><span class="k">Staked HEX</span><b id="clHoldStk">—</b><small id="clHoldN"></small></div><div class="clHoldI"><span class="k">Combined HEX <details class="lfTip"><summary aria-label="More info" title="More info">?</summary><span class="lfTipB" id="clHoldCombTip">Liquid + principal currently in these stakes.</span></details></span><b id="clHoldComb">—</b></div><div class="clHoldI"><span class="k">Est. accrued total HEX <details class="lfTip"><summary aria-label="More info" title="More info">?</summary><span class="lfTipB" id="clHoldEstTip">Combined plus estimated accrued HEX interest so far, minus late penalty where it applies. Future days excluded; not an early-end quote.</span></details></span><b id="clHoldEst">—</b></div></div>
+    <div class="pfNotices" id="lfSoonBar" role="note" aria-label="Upcoming stake dates" hidden></div>
+    <p class="small" id="portfolioEndTotal"></p>
+    <section id="chartP" class="pfMaturities" aria-label="Monthly HEX maturities">
+      <h3>Maturities by month</h3>
+      <div id="pfMonthSafety" class="pfMonthSafety" role="status" hidden></div>
+      <div class="chart" id="chart"></div>
+    </section>
+    <div id="pfMonthSelection" class="pfMonthSelection" aria-live="polite" hidden></div>
+    <div id="active" role="region" aria-label="Selected month stakes"></div>
+  </section>
+  <div class="pfRetired" id="actP" hidden inert><input id="clTxAct" type="checkbox" autocomplete="off"><div id="acts"></div></div>
+  <div class="pfRetired" id="lfMissP" hidden inert><div id="lfNMStatus"></div><div id="lfMiss"></div></div>
+  <div class="pfRetired" hidden inert><div id="activeTabs"><button data-d="100000" class="on">All</button></div></div>
+  <section class="panel tsP" id="tsP" aria-label="T-share price" style="--glow:255,196,0">
+    <div class="clHead"><h2 class="clH">T-share price</h2><div class="tsR" role="group" aria-label="Range"><button type="button" data-r="30d" aria-pressed="false">30D</button><button type="button" data-r="1y" aria-pressed="true">1Y</button><button type="button" data-r="all" aria-pressed="false">All</button></div></div>
+    <div class="tsTop"><b class="tsNow" id="tsNow">—</b><span class="small tsChg" id="tsChg"></span><span class="small tsBest" id="tsBest"></span><details class="lfTip"><summary aria-label="About the T-share price" title="About the T-share price">?</summary><span class="lfTipB">HEX needed for 1 T-share (1,000,000,000,000 shares) at the HEX share rate, read from the HEX contract at past blocks. The rate only goes up, so the same HEX buys fewer shares later. Longer stakes get bonus shares (up to 3× at 3641+ days).</span></details></div>
+    <div id="tsChart" class="tsChart"><p class="small tsNa">Loading…</p></div>
+  </section>
+  <section class="panel clBuild" id="ladderP" hidden style="--glow:255,122,26">
+    <div class="clHead"><h2 class="clH">Build a ladder</h2><span class="small">one stake per rung</span><details class="lfTip"><summary aria-label="More info" title="More info">?</summary><span class="lfTipB">Each rung is one HEX stakeStart. No approvals needed. Every stake is previewed and you sign each one.</span></details></div>
+    <section class="lfGapIn" id="lfGapP" hidden aria-label="Fill The Gap">
+      <details class="lfGapD" id="lfGapD">
+        <summary><span class="lfGapIc" aria-hidden="true">+</span><h2 class="clH">Fill The Gap</h2><span class="small">fill empty months</span></summary>
+        <div id="lfGap" role="region" aria-label="Fill The Gap"></div>
+      </details>
+    </section>
+    <div class="clBL">
+    <div class="chips" role="group" aria-label="Ladder presets">
+      <button type="button" class="chip" data-preset="desc">5-rung 5555→1111</button>
+      <button type="button" class="chip" id="clYearly" title="One stake ends every year: 365, 730, 1095… days">Yearly ladder</button>
+      <button type="button" class="chip" data-preset="spread">Even spread 365→5555</button>
+      <button type="button" class="chip" id="clCustom" title="Edit each rung below">Custom</button>
+    </div>
+    <div class="well clRungs">
+      <label class="wl" for="ladN">Rungs</label>
+      <div class="stepper"><button type="button" id="clMinus" aria-label="One rung fewer">−</button><input type="number" id="ladN" min="1" max="20" value="5"><button type="button" id="clPlus" aria-label="One rung more">+</button></div>
+    </div>
+    <div class="well">
+      <div class="wlrow"><label class="wl" for="ladTotal">Total HEX</label><span class="small" id="clBal"></span></div>
+      <div class="row clBig">
+        <input type="text" id="ladTotal" placeholder="0" inputmode="decimal" class="bignum">
+        <span class="chips mini"><button type="button" class="chip sm" data-pct="25">25%</button><button type="button" class="chip sm" data-pct="50">50%</button><button type="button" class="chip sm max" data-pct="100" title="Fill your whole liquid HEX balance and split it evenly">Max</button></span>
+      </div>
+      <div class="small lfSyncNote" id="lfSyncNote" role="status" hidden></div>
+      <button type="button" data-preset="split" class="wide">Split evenly</button>
+    </div>
+    <div class="fab" aria-hidden="true">↓</div>
+    <details class="clMore"><summary>Same for all rungs</summary>
+      <div class="row clSame">
+        <input type="number" id="ladSameD" placeholder="days" min="1" max="5555">
+        <input type="text" id="ladSameA" placeholder="HEX each" inputmode="decimal">
+        <button type="button" data-preset="same">Apply to all rungs</button>
+      </div>
+    </details>
+    <div id="ladRows"></div>
+    </div>
+    <div class="clBR">
+    <div class="clTL" id="clTL" aria-label="Ladder timeline"></div>
+    <div class="clTot"><div class="small" id="ladTot"></div><div class="small clYld" id="ladYld" role="status" aria-live="polite"></div><div class="small clGas" id="ladGas" hidden></div></div>
+    <button class="primary txonly clCta" id="ladGo">Create ladder</button>
+    <div class="clRoHint"><span>🔒 Read-only. Each stake is previewed before MetaMask opens.</span><button type="button" id="clTxOn">Turn on transaction mode</button></div>
+    <div class="small clNote">Stakes start next HEX day.<details class="lfTip"><summary aria-label="More info" title="More info">?</summary><span class="lfTipB">The COM start bonus (≥180 days) can be claimed from tomorrow; the end bonus (≥365 days) in the 38 days after maturity.</span></details></div>
+    </div>
+  </section>
+  <section class="panel lfP" id="lfCalP" hidden style="--glow:255,196,0">
+    <div class="clHead"><h2 class="clH">Stake calendar</h2><span class="small">when stakes end</span><details class="lfTip"><summary aria-label="More info" title="More info">?</summary><span class="lfTipB">When every stake ends, the penalty-free window, and reminders for your own calendar.</span></details></div>
+    <div id="lfCal"></div>
+  </section>
+  <section class="panel" id="comP" hidden style="--glow:232,60,240"><div class="clHead"><h2 class="clH">Communis · COM</h2></div><div class="clRefCard" id="refCard" role="group" aria-label="Optional COM referral">
+      <div class="clRefHd"><b>Optional: 1% COM referral to the LadrHex creators</b><span class="clRefState" id="refState" aria-live="polite"></span></div>
+      <p class="small">Costs you nothing. Shown on every preview.<details class="lfTip"><summary aria-label="More info" title="More info">?</summary><span class="lfTipB">When you mint COM (start or end bonus), Communis creates an extra 1% referral bonus <em>on top</em> of your own COM. It is not taken from you: your COM, HEX and HDRN are the same either way, and it costs you nothing. If you leave this on, that 1% goes to the LadrHex creators and helps keep this site free. Turn it off and the contract sends it to the COM creator instead. Your choice is saved on this device and is shown on every transaction preview before you confirm.</span></details></p>
+      <button type="button" class="txonly clRefFlip" id="refFlip"></button>
+    </div>
+    <div id="com"></div></section>
+  <section class="panel lfP" id="lfHealthP" hidden style="--glow:232,60,240">
+    <div class="clHead"><h2 class="clH">Ladder health</h2><span class="small">how even your ladder is</span><details class="lfTip"><summary aria-label="More info" title="More info">?</summary><span class="lfTipB">How evenly your HEX ends over the years. Suggestions only.</span></details></div>
+    <div id="lfHealth"></div>
+  </section>
+  <section class="panel" id="cardsP" hidden style="--glow:255,196,0">
+    <details class="pfDetails" id="pfOverview"><summary>Protocol balances &amp; details</summary>
+    <div class="clHead"><h2 class="clH">Overview</h2><span class="small" id="asOf"></span></div>
+    <div class="clStats" id="clStats"></div>
+    <details class="clMore" open><summary>Balances &amp; COM</summary><div class="cards" id="cards"></div></details>
+
+    </details>
+  </section>
+
+  <section class="panel" id="tblP" hidden style="--glow:255,122,26">
+    <details class="pfDetails" id="pfStakeData"><summary>Stake data &amp; CSV</summary>
+    <div class="clHead"><h2 class="clH">Selected month data <span class="small" id="cnt"></span></h2>
+      <div class="row clFilt">
+        <input type="text" id="q" placeholder="filter: stakeId / date / text">
+        <select id="fStatus" aria-label="Filter by status"><option value="">All statuses</option></select>
+        <select id="fCom" aria-label="Filter by COM window"><option value="">All COM windows</option></select>
+        <button id="csv">Export all stakes CSV</button>
+      </div></div>
+    <div class="tablewrap"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+    <div class="small" style="margin-top:8px">Dates are UTC HEX days.<details class="lfTip"><summary aria-label="More info" title="More info">?</summary><span class="lfTipB">HDRN ≈ base estimate (stake shares × unminted days); Hedron bonus multipliers not included. Dates are UTC HEX days (day 0 = 2019-12-03). "Late penalty from" = first day HEX applies the late-end penalty (due day + 15).</span></details></div>
+
+    </details>
+  </section>
+  <section class="panel" id="icsaP" hidden style="--glow:61,220,151"><div class="clHead"><h2 class="clH">Icosa · HDRN</h2><span class="small">optional · HEX never involved</span><details class="lfTip"><summary aria-label="More info" title="More info">?</summary><span class="lfTipB">Optional. Icosa locks HDRN to earn ICSA. Your HEX is never involved.</span></details></div><div id="icsa"></div></section>
+  <section class="panel" id="extP" hidden style="--glow:124,183,255"><div class="clHead"><h2 class="clH">Other protocols</h2><span class="small">view only · LadrHex cannot change these</span><details class="lfTip"><summary aria-label="More info" title="More info">?</summary><span class="lfTipB"><span data-eth="HEX staked for you through Hedron (HSI) and Maximus. LadrHex cannot stake, end or change these.">HEX staked for you through Actuator, Hedron and Maximus. LadrHex cannot stake, end or change these.</span></span></details></div><div id="ext"></div></section>
+  <section class="panel hubRoutesP" id="hubRoutes" style="--glow:124,183,255" aria-labelledby="hubRoutesT">
+    <div class="clHead"><h2 class="clH" id="hubRoutesT">Get HEX staked</h2><span class="small" data-eth="routes on Ethereum">routes onto PulseChain</span><details class="lfTip"><summary aria-label="About these routes" title="About these routes">?</summary><span class="lfTipB">Other services, run by other people. LadrHex does not run them, cannot see your funds there and gets nothing for listing them. Links open in a new tab. Type addresses yourself rather than following links in messages or ads.</span></details></div>
+    <div class="hubRL" id="hubRL"></div>
+  </section>
+  <section class="panel clSafe" id="clSafety" style="--glow:61,220,151">
+    <div class="clHead"><h2 class="clH">Safety</h2><span class="tag ok">Non-custodial</span></div>
+    <ul class="clPromise">
+      <li><b>No LadrHex contract</b><span>Direct to the token contracts.</span></li>
+      <li><b>No admin keys</b><span>No control over your HEX.<details class="lfTip"><summary aria-label="More info" title="More info">?</summary><span class="lfTipB">Nothing here can move, freeze or upgrade your HEX. No LadrHex contract or admin keys: you interact directly with HEX, Hedron, Communis and Icosa.</span></details></span></li>
+      <li><b>Read-only by default</b><span>Opt in · simulate · preview · sign.</span></li>
+      <li><b>Exact approvals only</b><span>HDRN → Icosa only, exact amount.</span></li>
+    </ul>
+    <div class="hubScam" id="hubScam" role="note">
+      <b>⚠ Scam check</b>
+      <ul>
+        <li>LadrHex never DMs you and has no support agents.</li>
+        <li>No "defence fund", "recovery" or "support" wallet is real. Never send funds to one.</li>
+        <li>Never share your seed phrase. No real site asks for it.</li>
+        <li>Unlimited approval request? Reject it. LadrHex only asks for exact amounts.</li>
+      </ul>
+    </div>
+    <div class="hubOff" id="hubOff"><span class="k">Official HEX contract</span><code class="mono" id="hubHexAddr">0x2b591e99afE9f32eAA6214f7B7629768c40Eeb39</code><button type="button" class="chip sm" id="hubHexCopy">Copy</button><span class="small" id="hubHexCopied" role="status"></span></div>
+    <h3 class="clH3" data-eth="Contracts used (Ethereum, chain ID 1)">Contracts used (PulseChain, chain ID 369)</h3>
+    <div class="addr small mono" id="contracts"></div>
+    <details class="clMore" style="margin-top:10px"><summary>Security notes</summary>
+      <ul class="small">
+        <li>Read-only by default: the only wallet call is <span class="mono">eth_requestAccounts</span> (to read your address). Chain reads use public RPCs (including eth_call and eth_getBalance), never wallet signing.</li><li>Transaction mode is opt-in. It can only encode a fixed allow-list on the contracts above: HEX stakeStart/stakeEnd, Hedron mintNative, Communis start/end/stake bonus and withdrawStakedCodeak, optional Icosa HDRN staking (the only approve(): exact-amount HDRN to Icosa), and an optional tip (<span data-eth="ETH, or HEX transfer()">PLS, or HEX/PLSX transfer()</span> only to the LadrHex tip address). No contract of our own; value is always 0 except a <span data-eth="ETH">PLS</span> tip you type yourself. Every transaction is simulated with eth_call and shown in a plain-English preview before MetaMask opens.</li>
+        <li>A Content-Security-Policy blocks any external script, so the page works offline-from-CDN and can be pinned on IPFS. No web fonts, trackers or analytics.</li>
+        <li>No secrets are requested or stored. The optional "Test speeds" button sends one <span class="mono">eth_blockNumber</span> request (no address) to each listed RPC.</li>
+        <li>On load, the chain check asks each listed RPC for its chain ID, latest block and the HEX day (no address). It is display only; ending a stake still needs at least two RPCs that agree, or nothing is sent.</li>
+      </ul></details>
+  </section>
+  <section class="panel" id="tipP" style="--glow:255,45,135"><div class="clHead"><h2 class="clH">Support LadrHex</h2><span class="small">optional</span></div>
+    <div class="tipbox"><div class="tipqrw">__TIPQR__</div>
+      <div class="tipinfo"><div class="small">LadrHex is free. Optional tip on <b id="tipNet" data-eth="Ethereum (chain ID 1)">PulseChain (chain ID 369)</b> to:</div>
+        <div class="tipaddr mono" id="tipAddr">0x4fFE5E4B30D8d566D445f793C9E8a3a21789dC07</div>
+        <div class="row"><button id="tipCopy" type="button">Copy address</button><span class="small" id="tipCopied" role="status"></span></div>
+        <div class="small"><span data-eth="ETH or HEX on Ethereum only.">PLS, HEX or PLSX on PulseChain only.</span><details class="lfTip"><summary aria-label="More info" title="More info">?</summary><span class="lfTipB"><span data-eth="Make sure your wallet is on Ethereum before sending. A tip sent on another network would go to the same address but may not be recoverable by us.">Wallets may label it an "Ethereum address": PulseChain uses the same address format, so that is normal. Just make sure your wallet is on PulseChain.</span></span></details></div>
+        <div id="tipSend"></div></div></div></section>
+</main>
+<footer>{{LOGO}}<span>LadrHex · ladrhex.com · open source single file · no trackers</span></footer>
+<dialog id="clRpcDlg" class="clDlg" aria-labelledby="clRpcT">
+  <div class="clHead"><h2 class="clH" id="clRpcT">Network &amp; RPC</h2><button type="button" class="clIcon" id="clRpcX" aria-label="Close">✕</button></div>
+  <div class="well clNetSel"><span class="clNetDot"></span><b data-eth="Ethereum">PulseChain</b><span class="small" data-eth="chain ID 1">chain ID 369</span></div>
+  <div class="wlrow"><b class="small">RPC endpoint</b><span class="small" id="clRpcSum">not tested yet</span><button type="button" class="chip sm" id="clRpcRe">↻ Re-test</button></div>
+  <div id="clRpcList" role="radiogroup" aria-label="RPC endpoint"></div>
+  <p class="small">One <span class="mono">eth_blockNumber</span> request per endpoint. Your address is never sent.<details class="lfTip"><summary aria-label="More info" title="More info">?</summary><span class="lfTipB">Health compares each endpoint's latest block with the best one. A custom RPC can be set in Network settings.</span></details></p>
+</dialog>
+<dialog id="dlg" class="clDlg">
+  <div id="dlgBody"></div>
+  <div class="row clDlgBtns"><button id="dlgNo">Cancel</button><button class="primary" id="dlgOk">Confirm → open MetaMask</button></div>
+</dialog>
+<script>__JS__</script>
+<script>__CLUI__</script>
+</body>
+</html>

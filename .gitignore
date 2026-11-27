@@ -1,0 +1,23 @@
+# Build output (rebuild with: python3 build.py)
+dist/
+dist-preview/
+app/
+app-preview/
+
+# Dependencies and local tooling
+node_modules/
+.wrangler/
+.cache/
+
+# Secrets and env
+.env
+.env.*
+*.pem
+
+# Logs, shots, OS
+*.log
+logs/
+shots/
+coverage/
+.DS_Store
+Thumbs.db

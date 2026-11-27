@@ -1,0 +1,131 @@
+/* ===== LadrHex brand layer (appended last to every page): neon hex mark, near-black, yellow→orange→pink→magenta ===== */
+:root,body,body.dA,body.dB,body.dC{--bg:#07060b;--panel:#100d16;--panel2:#17131f;--line:#2b2336;--txt:#f3eff7;--mut:#a89eb6;
+  --acc:#ff7a1a;--acc2:#ff2d87;--y:#ffc400;--m:#e83cf0;--grad:linear-gradient(90deg,#ffc400,#ff7a1a 38%,#ff2d87 70%,#e83cf0);
+  --ok:#3ddc97;--warn:#ffb020;--bad:#ff4545;--info:#7cb7ff;--link:#ff9bd2}
+html,body,html:has(body.dA),html:has(body.dB),html:has(body.dC){background:#07060b}
+body.dA,body.dB,body.dC{background:radial-gradient(900px 420px at 50% -160px,rgba(255,45,135,.16),transparent 70%),radial-gradient(700px 380px at 0 -120px,rgba(255,196,0,.08),transparent 70%),#07060b;color:var(--txt)}
+a{color:var(--link)} a:hover{color:#ffc9e6}
+::selection{background:rgba(255,45,135,.35)}
+:focus-visible{outline:2px solid #ff7a1a;outline-offset:2px}
+/* logo + wordmark */
+.logo{filter:drop-shadow(0 0 6px rgba(255,90,140,.45))!important}
+h1 .logo{width:26px;height:26px;vertical-align:-6px}
+h1 span,.brand b,.brand i,.brand span,body.dB .brand{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.brand i{font-style:normal;background:linear-gradient(90deg,#ff2d87,#e83cf0);-webkit-background-clip:text;background-clip:text}
+header{background:linear-gradient(180deg,#120c18,#07060b);border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(255,45,135,.18)}
+/* buttons / accents */
+button.primary,body.dA button.primary,body.dB button.primary,body.dC button.primary,#ladGo:not(:disabled){background:var(--grad)!important;color:#14060f!important;border:0!important;text-shadow:none;box-shadow:0 8px 24px -12px rgba(255,45,135,.7)}
+button.primary:hover:not(:disabled){filter:brightness(1.08)}
+button:not(.primary):not(.dangerBtn):hover:not(:disabled){border-color:#ff7a1a}
+button.primary:disabled,body.dA button.primary:disabled,body.dB button.primary:disabled,body.dC button.primary:disabled{background:#241d2c!important;color:#8d8399!important;box-shadow:none!important;border:1px solid #352b40!important;opacity:1}
+.prog i{background:var(--grad)}
+.tabs button.on{border-color:#ff7a1a;color:#ffb35c}
+input:focus,select:focus{border-color:#ff7a1a;outline:none;box-shadow:0 0 0 3px rgba(255,122,26,.18)}
+th{background:#130f1a!important} tr:hover td{background:#160f1d!important}
+.card{background:var(--panel2)}
+/* chart (colours set by app.js attributes; CSS wins, logic untouched) */
+.chart svg line{stroke:#2b2336} .chart svg text{fill:#a89eb6} .chart svg rect[fill="#1b2438"]{fill:#1a1422}
+.chart svg linearGradient#g stop:first-child{stop-color:#ffc400}.chart svg linearGradient#g stop:last-child{stop-color:#ff2d87}
+/* status colours stay semantic (not brand): green ok, amber warn, red bad */
+.p-ok,body.dA .p-ok{color:#3ddc97;background:#0c2219;border-color:#1d5a40}
+.p-warn,body.dA .p-warn{color:#ffb020;background:#2a1d08;border-color:#6b4a14}
+.p-bad,body.dA .p-bad{color:#ff6b6b;background:#2a0f12;border-color:#7a2228}
+.p-info,body.dA .p-info{color:#7cb7ff;background:#0d1a2c;border-color:#21456b}
+.p-mut,body.dA .p-mut{color:var(--mut);background:#15111b;border-color:var(--line)}
+.banner.err,body.dA .banner.err{background:#2a0f12;border-color:#7a2228;color:#ffc2c2}
+.banner.warn,body.dA .banner.warn{background:#2a1d08;border-color:#7a5414;color:#ffe2a8}
+.banner.ok,body.dA .banner.ok{background:#0c2219;border-color:#1d5a40;color:#b9f5d8}
+.ro,body.dA .ro{background:#0c2219;border-color:#1d5a40;color:#3ddc97}
+body.dC .ro{background:transparent;border-color:var(--line);color:var(--mut)}
+.act{border-left-color:#ffb020}.act.urgent{border-left-color:#ff4545}
+/* COM unstake gate: unmistakably a WARNING (red/white, hazard stripe), never brand-coloured */
+details.danger{border:1px solid #ff4545;background:repeating-linear-gradient(135deg,rgba(255,69,69,.07) 0 10px,transparent 10px 20px)}
+details.danger>summary{color:#ff6b6b}
+.dangerWarn{border-left:5px solid #e04848}
+button.dangerBtn{background:#d32f2f!important;border-color:#d32f2f!important;color:#fff!important;box-shadow:none!important}
+#dlg{background:var(--panel)!important;color:var(--txt);border:1px solid var(--line)!important;box-shadow:0 30px 80px -20px rgba(255,45,135,.35)}
+#dlg::backdrop{background:rgba(5,3,8,.75)}
+/* ---- Design A (was light): dark neon */
+body.dA .topA{background:rgba(7,6,11,.88);border-bottom-color:var(--line)}
+body.dA .hero{background:linear-gradient(135deg,rgba(255,196,0,.10),rgba(255,45,135,.12) 55%,rgba(232,60,240,.10)),var(--panel);border-color:#3a2a44}
+body.dA .hero .conn input{background:var(--panel2)}
+body.dA.loaded .hero{background:var(--panel)}
+body.dA .bigc,body.dA .strip div,body.dA .back,body.dA .steps li,body.dA .step,body.dA details.more,body.dA details.settings{background:var(--panel);color:var(--txt)}
+body.dA .bigc{box-shadow:0 10px 30px -20px rgba(0,0,0,.9)}
+body.dA .bigc:hover{border-color:#ff7a1a;box-shadow:0 16px 40px -18px rgba(255,45,135,.45)}
+body.dA .bigc .go{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.dA .c1 .ico{background:rgba(255,196,0,.14)}body.dA .c2 .ico{background:rgba(255,122,26,.14)}body.dA .c3 .ico{background:rgba(255,45,135,.14)}body.dA .c4 .ico{background:rgba(232,60,240,.14)}
+body.dA .steps li::before{background:var(--grad);color:#14060f}
+body.dA #queueP{box-shadow:0 20px 60px -20px rgba(255,45,135,.4)}
+/* ---- Design B */
+body.dB .topB{background:rgba(7,6,11,.85)}
+body.dB .hero{background:linear-gradient(160deg,#2a0f2a,#120b18 60%,#0d0912);border-color:#3a2a44}
+body.dB .huge{background:linear-gradient(90deg,#fff,#ffd27a 45%,#ff8fc8);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.dB button.one,body.dB #ladGo{box-shadow:0 12px 30px -12px rgba(255,45,135,.65)}
+body.dB .ghost{border-color:#ff7a1a;color:#ffb35c;background:transparent}
+body.dB .tabbar{background:rgba(16,13,22,.96)} body.dB .tabbar button.on{color:#ff8a3d}
+body.dB .tabbar button.on i{filter:drop-shadow(0 0 6px rgba(255,122,26,.6))}
+body.dB #queueP{border-color:rgba(255,45,135,.5);box-shadow:0 0 0 3px rgba(255,45,135,.1)}
+body.dB button:disabled{background:#241d2c!important;color:#8d8399!important;border-color:#352b40!important}
+/* ---- Design C (minimal: one gradient accent) */
+body.dC .heroC b{color:#fff}
+body.dC #todo li.urgent b::before{color:#ff7a1a}
+body.dC #todo li:not(.urgent) button:not(:disabled){background:transparent!important;color:#ffb35c!important;border:1px solid #ff7a1a!important;box-shadow:none}
+body.dC details.x>summary::before{color:#ff7a1a}
+body.dC #queueP{border-color:#ff2d87}
+body.dC .brand span{font-weight:800}
+
+/* Icosa panel: highlighted opt-in offer after End & Mint */
+#icsa .act.offer{border:1px solid transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,var(--grad) border-box}
+#icsa ul{margin:6px 0 4px 18px;padding:0}
+#icsa .dangerWarn{margin-top:6px}
+/* Support LadrHex tip box: small, quiet, brand-tinted */
+#tipP{border:1px solid var(--line);background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(90deg,rgba(255,196,0,.35),rgba(255,45,135,.35),rgba(232,60,240,.35)) border-box;border:1px solid transparent;border-radius:12px}
+#tipP h2{font-size:15px;margin:0 0 8px}
+.tipbox{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.tipqrw{flex:0 0 auto;background:#fff;padding:4px;border-radius:8px;line-height:0;box-shadow:0 0 18px -6px rgba(255,45,135,.55)}
+.tipqrw svg{width:116px;height:116px;display:block}
+.tipinfo{flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.tipaddr{word-break:break-all;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);user-select:all}
+.tipform{gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.tipform input,.tipform select{padding:5px 8px}
+body.dB #tipP{margin-top:12px}
+#tipP [hidden]{display:none!important}
+body.dB .brand .bt{display:inline;white-space:nowrap}
+/* Stakes on other protocols (view only): one collapsible section per protocol, collapsed by default */
+#ext .xtot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:4px 0 12px}
+#ext .xtot>div{background:var(--panel2);padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+#ext .xtot span{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+#ext .xtot b{font-size:17px;overflow-wrap:anywhere}
+#ext .xtot em{font-style:normal;font-size:12px;color:var(--mut)}
+#ext .xtot .xall b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+details.xsec{margin:10px 0;border:1px solid transparent;border-radius:12px;background:linear-gradient(var(--panel2),var(--panel2)) padding-box,linear-gradient(90deg,rgba(255,196,0,.45),rgba(255,122,26,.45),rgba(255,45,135,.5),rgba(232,60,240,.5)) border-box}
+details.xsec>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:12px 14px;border-radius:12px}
+details.xsec>summary::-webkit-details-marker{display:none}
+details.xsec>summary::before{content:'▸';color:#ff7a1a;font-size:14px;transition:transform .15s;display:inline-block}
+details.xsec[open]>summary::before{transform:rotate(90deg)}
+details.xsec[open]>summary{border-bottom:1px solid var(--line);border-radius:12px 12px 0 0}
+details.xsec>summary:hover{background:rgba(255,45,135,.06)}
+details.xsec .xname{font-weight:800;font-size:15px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+details.xsec .xstats{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut);margin-left:auto}
+details.xsec .xstats b{color:var(--txt)}
+details.xsec .xwarn{color:#ffb020}
+details.xsec .xnote{margin:10px 14px;padding:8px 10px;border-left:3px solid #ff2d87;background:rgba(255,45,135,.07);border-radius:0 8px 8px 0;font-size:13px}
+details.xsec .xwrap{margin:0 14px 14px;max-height:55vh}
+details.xsec tr.xbad td{color:#ffb020}
+#ext .xerr{margin:10px 0;padding:10px 12px;border:1px solid #6b4a14;background:#2a1d08;color:#ffe2a8;border-radius:10px;font-size:13px}
+#ext .xerr button{margin-left:6px}
+#ext .xnone,#ext .xfoot{margin:8px 2px 0}
+#contracts .xcon{margin-top:8px}
+@media (max-width:640px){
+  #ext .xtot{grid-template-columns:1fr}
+  details.xsec>summary{padding:11px 12px}
+  details.xsec .xstats{margin-left:0;width:100%;gap:2px 12px}
+  details.xsec .xnote{margin:10px 12px}
+  details.xsec .xwrap{margin:0 10px 12px;max-height:none;overflow:visible;border:0}
+  details.xsec .xtbl thead{display:none}
+  details.xsec .xtbl,details.xsec .xtbl tbody,details.xsec .xtbl tr,details.xsec .xtbl td{display:block;width:100%}
+  details.xsec .xtbl tr{border:1px solid var(--line);border-radius:10px;margin:0 0 8px;padding:6px 10px;background:var(--panel)}
+  details.xsec .xtbl td{display:flex;justify-content:space-between;gap:10px;border:0;padding:3px 0;text-align:right;overflow-wrap:anywhere}
+  details.xsec .xtbl td::before{content:attr(data-l);color:var(--mut);text-align:left;flex:0 0 auto}
+}
